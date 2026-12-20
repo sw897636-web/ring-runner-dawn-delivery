@@ -249,7 +249,7 @@ function collectTerrain(drawables, cam) {
 }
 
 function collectRiver(drawables, cam, timeSec) {
-  const STEP = 50, HALF = 40;
+  const STEP = 25, HALF = 40;
   const z0 = Math.floor((cam.z - 2600) / STEP) * STEP;
   for (let z = z0; z < cam.z + 2600; z += STEP) {
     const cxA = riverCenterX(z), cxB = riverCenterX(z + STEP);
@@ -263,7 +263,7 @@ function collectRiver(drawables, cam, timeSec) {
     const centre = projectPoint(cam, midX, 0.9, midZ);
     const shimmer = 0.5 + 0.5 * Math.sin(timeSec * 1.4 + z * 0.01);
     const dist = Math.hypot(midX - cam.x, midZ - cam.z);
-    const fill = fogged([64 + shimmer * 26, 128 + shimmer * 22, 158], dist);
+    const fill = fogged([70 + shimmer * 9, 132 + shimmer * 8, 160], dist);
     drawables.push({
       depth: (centre ? centre.depth : Math.min(...corners.map((c) => c.depth))) - 20,
       paint(ctx) {
@@ -299,24 +299,25 @@ function collectRunway(drawables, cam, timeSec) {
   const { x, zNear, zFar, width, elevation } = RUNWAY;
   const y = elevation + 0.35, hw = width / 2;
   if (Math.hypot(x - cam.x, (zNear + zFar) / 2 - cam.z) > 3200) return;
-  // Apron and asphalt in short segments, so painter sorting stays local
-  // and the strip is never painted over by the meadow it sits in.
-  for (let z = zNear - 26; z < zFar + 26; z += 90) {
-    const z2 = Math.min(z + 90, zFar + 26);
+  // Apron and asphalt in short segments with a firm depth bias, so painter
+  // sorting stays local and a foreground meadow cell can never paint a
+  // green band across the strip it sits in.
+  for (let z = zNear - 26; z < zFar + 26; z += 30) {
+    const z2 = Math.min(z + 30, zFar + 26);
     quadDrawable(drawables, cam,
       [[x - hw - 7, y - 0.1, z], [x + hw + 7, y - 0.1, z],
        [x + hw + 7, y - 0.1, z2], [x - hw - 7, y - 0.1, z2]],
-      'rgba(96,110,66,0.9)', -30);
+      'rgba(96,110,66,0.9)', -78);
     const az = Math.max(z, zNear), az2 = Math.min(z2, zFar);
     if (az2 > az) {
       quadDrawable(drawables, cam,
         [[x - hw, y, az], [x + hw, y, az], [x + hw, y, az2], [x - hw, y, az2]],
-        '#3d4148', -34);
+        '#3d4148', -82);
       for (const side of [-1, 1]) {
         quadDrawable(drawables, cam,
           [[x + side * (hw - 1.6), y + 0.1, az], [x + side * hw, y + 0.1, az],
            [x + side * hw, y + 0.1, az2], [x + side * (hw - 1.6), y + 0.1, az2]],
-          '#e9e4d2', -38);
+          '#e9e4d2', -86);
       }
     }
   }

@@ -218,18 +218,22 @@ function applyShotPose(pose) {
     });
     state.elapsed = 71; state.started = true;
   } else if (pose === 3) {
-    // Low and fast along the water, threading the ring course.
-    state = createMissionState(1);
-    state.rings[0].passed = true; state.rings[1].passed = true; state.ringIndex = 2;
-    const z = 862, x = riverCenterX(z) + 96;
-    Object.assign(plane, {
-      x, z, y: terrainHeight(x, z) + 68,
-      heading: 0.05, pitch: 0.015, roll: 0.20,
-      speed: 63, throttle: 0.86, fuel: 71, damage: 7,
-      onGround: false, crashed: false, landed: false, view: 'chase', vy: 0.6,
+    // Mail drop over the village farm target, parcel away under its chute.
+    state = createMissionState(2);
+    state.parcelsLeft = 3;
+    const target = state.targets[0];
+    state.parcels.push({
+      x: target.x + 158, y: target.y + 78, z: target.z + 252,
+      vx: -6, vz: -32, vy: -7, spin: 0.4, landed: false, scored: false,
     });
-    state.elapsed = 118; state.started = true;
-    state.message = 'Ring 2 clear! Next ring ahead.';
+    Object.assign(plane, {
+      x: target.x + 248, z: target.z + 372, y: target.y + 138,
+      heading: Math.PI + 0.14, pitch: -0.01, roll: 0.16,
+      speed: 38, throttle: 0.52, fuel: 78, damage: 3,
+      onGround: false, crashed: false, landed: false, view: 'chase', vy: -0.8,
+    });
+    state.elapsed = 96; state.started = true;
+    state.message = 'Parcel away — low and slow does it.';
     state.messageUntil = 99;
   } else if (pose === 4) {
     // Touchdown on the home strip after the crosswind final.

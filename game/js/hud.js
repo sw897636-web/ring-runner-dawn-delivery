@@ -28,7 +28,8 @@ export function drawHud(ctx, w, h, plane, state, timeSec) {
   if (state.message && timeSec < state.messageUntil) {
     drawToast(ctx, w, h, state.message, plane.view === 'chase' ? 0.80 : 0.665);
   }
-  drawKeyHints(ctx, w, h, plane);
+  // Key hints teach the first seconds, then get out of the sky's way.
+  if (state.elapsed < 20) drawKeyHints(ctx, w, h, plane);
 }
 
 function drawSpeedAltitude(ctx, plane) {

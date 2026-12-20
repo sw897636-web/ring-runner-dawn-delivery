@@ -22,7 +22,7 @@ export const MISSIONS = [
     id: 3, name: 'Crosswind Home', tagline: 'Bring her home in a west wind',
     briefing: 'A stiff west wind is pushing you off the strip. Crab into it on ' +
       'final, touch down on the runway and roll to a stop to finish.',
-    wind: { east: 6.5, north: 0 },
+    wind: { east: 5.2, north: 0 },
   },
 ];
 
